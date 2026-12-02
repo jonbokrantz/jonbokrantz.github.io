@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jon Bokrantz · Chalmers University of Technology</title>
+  <meta name="description" content="Jon Bokrantz, Assistant Professor at Chalmers University of Technology. Research on maintenance in industrial transformation.">
+  <meta name="author" content="Jon Bokrantz">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #faf7f2;
+      --ink: #1b1a17;
+      --muted: #5c574f;
+      --rule: #dcd5c8;
+      --accent: #1f4a5e;
+      --accent-soft: #e6ece9;
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --caps: "Spectral SC", "Newsreader", Georgia, serif;
+      --wrap: 1100px;
+      --label: 210px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1.125rem/1.6 var(--serif);
+      font-optical-sizing: auto;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 0.18em; transition: text-decoration-color .2s; }
+    a:hover { text-decoration-color: var(--accent); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+    .label {
+      font: 400 0.95rem/1.3 var(--caps);
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    /* Masthead */
+    .masthead {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+    .masthead .name { font: 500 1.05rem/1 var(--serif); color: var(--ink); text-decoration: none; }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+    .masthead nav a { font: 400 0.98rem/1 var(--caps); letter-spacing: 0.03em; color: var(--muted); text-decoration: none; padding: 0.6rem 0; }
+    .masthead nav a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: clamp(3rem, 8vw, 6rem) 0 3rem; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr minmax(220px, 300px); gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+    .hero h1 {
+      font-weight: 400;
+      font-size: clamp(3rem, 8vw, 5.75rem);
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      margin: 1rem 0 1.25rem;
+    }
+    .deck { font-style: italic; font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.25; color: var(--accent); margin: 0 0 1.5rem; }
+    .intro { max-width: 36em; margin: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+    .links a { font: 400 0.98rem/1 var(--caps); letter-spacing: 0.03em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+    .links a::after { content: "↗"; font-size: 0.8em; color: var(--muted); }
+    .links a[href^="mailto"]::after { content: "→"; }
+    .links a:hover { border-color: var(--accent); }
+
+    .portrait { margin: 0; }
+    .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; filter: saturate(0.85); }
+    .portrait figcaption { margin-top: 0.6rem; }
+
+    /* Figures strip */
+    .figures { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+    .figures dl { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; }
+    .figures div { padding: 1.5rem 1.25rem 1.4rem; border-left: 1px solid var(--rule); }
+    .figures div:first-child { border-left: 0; padding-left: 0; }
+    .figures dd { margin: 0; font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 300; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+    .figures dt { margin-top: 0.55rem; order: 2; }
+    .figures div { display: flex; flex-direction: column; }
+    .figures dd { order: 1; }
+
+    /* Sections */
+    .sec { padding: clamp(3rem, 6vw, 4.5rem) 0; border-bottom: 1px solid var(--rule); }
+    .sec .wrap { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 2rem; }
+    .sec-head { align-self: start; position: sticky; top: 5rem; }
+    .sec-head .num { display: block; font: 300 0.95rem/1 var(--serif); color: var(--muted); margin-bottom: 0.5rem; font-variant-numeric: tabular-nums; }
+    .sec-head h2 { margin: 0; font-weight: 400; font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.01em; }
+    .sec-body { max-width: 44rem; }
+    .sec-body > :first-child { margin-top: 0; }
+    .sec-body p { margin: 0 0 1rem; }
+    h3 { margin: 2.5rem 0 0.9rem; }
+    .lede { font-size: 1.3rem; line-height: 1.45; font-weight: 300; }
+
+    /* Dated entries: career, grants, publications */
+    .entries { list-style: none; margin: 0; padding: 0; }
+    .entries > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+    .entries > li:last-child { border-bottom: 1px solid var(--rule); }
+    .when { font: 400 0.95rem/1.75 var(--serif); color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
+    .what strong { font-weight: 500; }
+    .what .meta { display: block; color: var(--muted); font-size: 0.98rem; }
+    .role { font: 500 0.85rem/1 var(--caps); letter-spacing: 0.04em; color: var(--accent); background: var(--accent-soft); padding: 0.3em 0.55em; border-radius: 2px; white-space: nowrap; margin-left: 0.4rem; vertical-align: 0.15em; }
+
+    .pubs .title { font-size: 1.15rem; line-height: 1.35; }
+    .pubs .title a { color: var(--ink); text-decoration-color: var(--rule); }
+    .pubs .title a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    .pubs b, .compact b { font-weight: 600; }
+    .note { font: italic 300 0.95rem/1.4 var(--serif); color: var(--accent); }
+
+    /* Expandable full lists */
+    details { border-top: 1px solid var(--rule); }
+    details:last-of-type { border-bottom: 1px solid var(--rule); }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; font-size: 1.1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font: 300 1.4rem/1 var(--serif); color: var(--muted); transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    summary:hover { color: var(--accent); }
+    summary .count { font: 400 0.95rem/1 var(--serif); font-variant-numeric: lining-nums; color: var(--muted); margin-left: auto; }
+    .compact { font-size: 0.98rem; line-height: 1.5; padding-bottom: 1.25rem; }
+    .compact.entries > li { grid-template-columns: 3.5rem minmax(0, 1fr); padding: 0.6rem 0; }
+    .compact .doi { font: 400 0.9rem/1 var(--caps); letter-spacing: 0.04em; }
+    .plain { margin: 0; padding: 0 0 1.25rem 1.1rem; font-size: 0.98rem; }
+    .plain li { margin: 0.3rem 0; }
+
+    .cols h3 { margin-top: 0; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .stat-row div { padding: 1rem 1rem 1rem 0; }
+    .stat-row div + div { padding-left: 1rem; border-left: 1px solid var(--rule); }
+    .stat-row strong { display: block; font-size: 2rem; font-weight: 300; line-height: 1.1; }
+    .stat-row span { font-size: 0.95rem; color: var(--muted); }
+
+    /* Footer */
+    footer { padding: 3.5rem 0 4rem; }
+    footer .wrap { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 2rem; }
+    footer address { font-style: normal; }
+    footer .small { color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
+
+    @media (max-width: 900px) {
+      .masthead nav { display: none; }
+      .hero .wrap { grid-template-columns: 1fr; }
+      .portrait { max-width: 240px; order: -1; }
+      .figures dl { grid-template-columns: repeat(2, 1fr); }
+      .figures div:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .figures div:nth-child(5) { grid-column: 1 / -1; }
+      .figures div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+      .sec .wrap, footer .wrap { grid-template-columns: 1fr; gap: 1.25rem; }
+      .sec-head { position: static; }
+      .cols { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 1.0625rem; }
+      .entries > li { grid-template-columns: 1fr; gap: 0.15rem; }
+      .compact.entries > li { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .stat-row div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .figures div { padding-left: 0; }
+      .figures div:nth-child(even) { padding-left: 1rem; }
+    }
+    @media print {
+      .masthead, .links { display: none; }
+      body { background: #fff; font-size: 11pt; }
+      .sec { break-inside: auto; padding: 1.5rem 0; }
+      .sec-head { position: static; }
+      a { color: inherit; text-decoration: none; }
+      summary::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="wrap">
+      <a class="name" href="#top">Jon Bokrantz</a>
+      <nav aria-label="Sections">
+        <a href="#career">Career</a>
+        <a href="#publications">Publications</a>
+        <a href="#grants">Grants</a>
+        <a href="#impact">Impact</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#service">Service</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap">
+        <div>
+          <p class="label">Assistant Professor · Chalmers University of Technology</p>
+          <h1 id="name">Jon Bokrantz</h1>
+          <p class="deck">Maintenance in Industrial Transformation</p>
+          <p class="intro">I am Assistant Professor in the Division of Production Systems, Department of Mechanical Engineering, where I lead the research area Maintenance in Industrial Transformation within the Maintenance Engineering research group. My research focuses on production and operations management, with a special emphasis on industrial maintenance. I study the interplay of technology, people, and organization, especially how advancing and diffusing digital technologies can maximize operational performance.</p>
+          <ul class="links">
+            <li><a href="mailto:jon.bokrantz@chalmers.se">Email</a></li>
+            <li><a href="https://scholar.google.com/citations?user=gCY8uHgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://orcid.org/0000-0003-4930-7786" target="_blank" rel="noopener">ORCID</a></li>
+            <li><a href="https://www.scopus.com/authid/detail.uri?authorId=56786404500" target="_blank" rel="noopener">Scopus</a></li>
+            <li><a href="https://www.webofscience.com/wos/author/record/N-7541-2015" target="_blank" rel="noopener">Web of Science</a></li>
+            <li><a href="https://www.chalmers.se/en/persons/bokrantz/" target="_blank" rel="noopener">Chalmers</a></li>
+          </ul>
+        </div>
+        <figure class="portrait">
+          <img src="jon-bokrantz-profile.jpg" width="960" height="1280" alt="Portrait of Jon Bokrantz">
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="figures">
+        <dl>
+          <div><dt class="label">Publications</dt><dd>60</dd></div>
+          <div><dt class="label">Journal articles</dt><dd>32</dd></div>
+          <div><dt class="label">Citations</dt><dd>2,908</dd></div>
+          <div><dt class="label">h-index</dt><dd>26</dd></div>
+          <div><dt class="label">Verified reviews</dt><dd>112</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec" id="career">
+      <div class="wrap">
+        <header class="sec-head"><span class="num">01</span><h2>Career</h2></header>
+        <div class="sec-body">
+          <ul class="entries">
+            <li><span class="when">2024–</span><span class="what"><strong>Assistant Professor (tenure track)</strong><span class="meta">Department of Mechanical Engineering, Chalmers University of Technology. Tenure track within the Chalmers Production Area of Advance.</span></span></li>
+            <li><span class="when">2019–</span><span class="what"><strong>Visiting Fellow</strong><span class="meta">Rotterdam School of Management, Erasmus University. Collaboration on Necessary Condition Analysis.</span></span></li>
+            <li><span class="when">2024</span><span class="what"><strong>Research Specialist</strong><span class="meta">Department of Industrial and Materials Science, Chalmers University of Technology.</span></span></li>
+            <li><span class="when">2020–2023</span><span class="what"><strong>Postdoctoral Researcher</strong><span class="meta">Department of Industrial and Materials Science, Chalmers University of Technology.</span></span></li>
+          </ul>
+          <h3 class="label">Education</h3>
+          <ul class="entries">
+            <li><span class="when">2019</span><span class="what"><strong>PhD, Product and Production Development</strong><span class="meta">Chalmers. Thesis: <em>Smart Maintenance: Maintenance in digitalised manufacturing</em>. Highly Commended, 2020 Emerald and EFMD Outstanding Doctoral Research Awards.</span></span></li>
+            <li><span class="when">2017</span><span class="what"><strong>Licentiate of Engineering</strong><span class="meta">Chalmers. Thesis: <em>On the transformation of maintenance organisations in digitalised manufacturing</em>.</span></span></li>
+            <li><span class="when">2014</span><span class="what"><strong>MSc, Production Engineering</strong><span class="meta">Chalmers University of Technology.</span></span></li>
+            <li><span class="when">2011</span><span class="what"><strong>BSc, Mechanical Engineering</strong><span class="meta">Chalmers University of Technology.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="publications">
+      <div class="wrap">
+        <header class="sec-head"><span class="num">02</span><h2>Publications</h2></header>
+        <div class="sec-body">
+          <p class="lede">My publications form a cumulative program on maintenance in industrial transformation: from conceptualizing and measuring Smart Maintenance, to its adoption and performance implications, to artificial intelligence in manufacturing and the organizational challenges of battery production.</p>
+          <p>Alongside this work I contribute to empirical research methodology. My articles appear in journals including the <em>International Journal of Operations &amp; Production Management</em>, <em>Journal of Supply Chain Management</em>, <em>International Journal of Production Economics</em>, <em>Production Planning &amp; Control</em>, <em>Journal of Purchasing and Supply Management</em>, <em>Journal of Manufacturing Systems</em>, and <em>Computers &amp; Industrial Engineering</em>.</p>
+
+          <h3 class="label">Selected</h3>
+          <ul class="entries pubs">
+            <li><span class="when">2026</span><span class="what"><span class="title"><a href="https://doi.org/10.1016/j.pursup.2026.101190">Crafting mixed methods research in procurement and supply chain management</a></span><span class="meta"><b>Bokrantz, J.</b>, &amp; Halldórsson, Á. <em>Journal of Purchasing and Supply Management</em></span></span></li>
+            <li><span class="when">2026</span><span class="what"><span class="title"><a href="https://doi.org/10.1080/21693277.2026.2652731">Worker attributes and training needs for maintenance technicians: Insights from lithium-ion battery production</a></span><span class="meta">Pettersson, A., Ramhult, A., Larsson, O., &amp; <b>Bokrantz, J.</b> <em>Production &amp; Manufacturing Research</em></span></span></li>
+            <li><span class="when">2025</span><span class="what"><span class="title"><a href="https://doi.org/10.1080/09537287.2024.2414334">Unravelling supply chain complexity in maintenance operations of battery production</a></span><span class="meta"><b>Bokrantz, J.</b>, Shurrab, H., Johansson, B., &amp; Skoogh, A. <em>Production Planning &amp; Control</em></span></span></li>
+            <li><span class="when">2025</span><span class="what"><span class="title"><a href="https://doi.org/10.1016/j.ijpe.2025.109704">Seizing opportunity: Advancing the science and practice of opportunistic maintenance in manufacturing</a></span><span class="meta"><b>Bokrantz, J.</b>, Subramaniyan, M., &amp; Skoogh, A. <em>International Journal of Production Economics</em></span></span></li>
+            <li><span class="when">2024</span><span class="what"><span class="title"><a href="https://doi.org/10.1080/09537287.2023.2234882">Realising the promises of artificial intelligence in manufacturing by enhancing CRISP-DM</a></span><span class="meta"><b>Bokrantz, J.</b>, Subramaniyan, M., &amp; Skoogh, A. <em>Production Planning &amp; Control</em></span></span></li>
+            <li><span class="when">2023</span><span class="what"><span class="title"><a href="https://doi.org/10.1111/jscm.12287">Building and testing necessity theories in supply chain management</a></span><span class="meta"><b>Bokrantz, J.</b>, &amp; Dul, J. <em>Journal of Supply Chain Management</em></span></span></li>
+            <li><span class="when">2020</span><span class="what"><span class="title"><a href="https://doi.org/10.1016/j.ijpe.2019.107534">Smart Maintenance: An empirically grounded conceptualization</a></span><span class="meta"><b>Bokrantz, J.</b>, Skoogh, A., Berlin, C., Wuest, T., &amp; Stahre, J. <em>International Journal of Production Economics</em></span></span></li>
+            <li><span class="when">2020</span><span class="what"><span class="title"><a href="https://doi.org/10.1108/ijopm-11-2019-0746">Smart Maintenance: Instrument development, content validation and an empirical pilot</a></span><span class="meta"><b>Bokrantz, J.</b>, Skoogh, A., Berlin, C., &amp; Stahre, J. <em>International Journal of Operations &amp; Production Management</em></span></span></li>
+            <li><span class="when">2017</span><span class="what"><span class="title"><a href="https://doi.org/10.1016/j.ijpe.2017.06.010">Maintenance in digitalised manufacturing: Delphi-based scenarios for 2030</a></span><span class="meta"><b>Bokrantz, J.</b>, Skoogh, A., Berlin, C., &amp; Stahre, J. <em>International Journal of Production Economics</em></span><span class="note">My most cited article</span></span></li>
+          </ul>
+
+          <h3 class="label">Complete list</h3>
+          <details>
+            <summary>Peer-reviewed journal articles <span class="count">32</span></summary>
+            <ul class="entries compact">
+<li><span class="when">2026</span><span class="what"><b>Bokrantz, J.</b>, &amp; Halldórsson, Á. Crafting mixed methods research in procurement and supply chain management. Journal of Purchasing and Supply Management, Article 101190. <a class="doi" href="https://doi.org/10.1016/j.pursup.2026.101190">doi</a></span></li>
+<li><span class="when">2026</span><span class="what">Rajashekarappa, M., Turanoglu Bekar, E., Karlsson, A., <b>Bokrantz, J.</b>, Subramaniyan, M., &amp; Skoogh, A. Industrial MLOps: A systematic review of architectures and implementation challenges. Production &amp; Manufacturing Research, 14(1), Article 2658878. <a class="doi" href="https://doi.org/10.1080/21693277.2026.2658878">doi</a></span></li>
+<li><span class="when">2026</span><span class="what">Giron Pérez, S. N., Papadopoulou, P., Leal, A., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Game-changing the way to teach professional maintenance in company-specific production systems. Journal of Quality in Maintenance Engineering, 32(5), 34–57. <a class="doi" href="https://doi.org/10.1108/jqme-03-2025-0015">doi</a></span></li>
+<li><span class="when">2026</span><span class="what">Larsson, O., Ferm, R., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Implementing Smart Maintenance in the manufacturing industry. Journal of Manufacturing Technology Management, 37(9), 64–85. <a class="doi" href="https://doi.org/10.1108/jmtm-06-2025-0501">doi</a></span></li>
+<li><span class="when">2026</span><span class="what">Pettersson, A., Ramhult, A., Larsson, O., &amp; <b>Bokrantz, J.</b> Worker attributes and training needs for maintenance technicians: Insights from lithium-ion battery production. Production &amp; Manufacturing Research, 14(1), Article 2652731. <a class="doi" href="https://doi.org/10.1080/21693277.2026.2652731">doi</a></span></li>
+<li><span class="when">2025</span><span class="what"><b>Bokrantz, J.</b>, Shurrab, H., Johansson, B., &amp; Skoogh, A. Unravelling supply chain complexity in maintenance operations of battery production. Production Planning &amp; Control, 36(13), 1752–1773. <a class="doi" href="https://doi.org/10.1080/09537287.2024.2414334">doi</a></span></li>
+<li><span class="when">2025</span><span class="what"><b>Bokrantz, J.</b>, Subramaniyan, M., &amp; Skoogh, A. Seizing opportunity: Advancing the science and practice of opportunistic maintenance in manufacturing. International Journal of Production Economics, 288, Article 109704. <a class="doi" href="https://doi.org/10.1016/j.ijpe.2025.109704">doi</a></span></li>
+<li><span class="when">2025</span><span class="what">Chen, S., Turanoglu Bekar, E., <b>Bokrantz, J.</b>, &amp; Skoogh, A. AI-enhanced digital twins in maintenance: Systematic review, industrial challenges, and bridging research–practice gaps. Journal of Manufacturing Systems, 82, 678–699. <a class="doi" href="https://doi.org/10.1016/j.jmsy.2025.07.006">doi</a></span></li>
+<li><span class="when">2024</span><span class="what"><b>Bokrantz, J.</b>, Subramaniyan, M., &amp; Skoogh, A. Realising the promises of artificial intelligence in manufacturing by enhancing CRISP-DM. Production Planning &amp; Control, 35(16), 2234–2254. <a class="doi" href="https://doi.org/10.1080/09537287.2023.2234882">doi</a></span></li>
+<li><span class="when">2024</span><span class="what">Turanoglu Bekar, E., Skoogh, A., &amp; <b>Bokrantz, J.</b> Involving students in engineering course design: A combined approach based on constructive alignment and multi-criteria decision-making. European Journal of Engineering Education, 49(4), 647–666. <a class="doi" href="https://doi.org/10.1080/03043797.2023.2279055">doi</a></span></li>
+<li><span class="when">2024</span><span class="what">Johansson, B., Despeisse, M., <b>Bokrantz, J.</b>, Braun, G., Cao, H., Chari, A., Fang, Q., González Chávez, C. A., Skoogh, A., Söderlund, H., Wang, H., Wärmefjord, K., Nyborg, L., Sun, J., Örtengren, R., Schumacher, K. A., Espinal, L., Morris, K. C., Nunley, J., . . . Stahre, J. Challenges and opportunities to advance manufacturing research for sustainable battery life cycles. Frontiers in Manufacturing Technology, 4, Article 1360076. <a class="doi" href="https://doi.org/10.3389/fmtec.2024.1360076">doi</a></span></li>
+<li><span class="when">2023</span><span class="what"><b>Bokrantz, J.</b>, &amp; Dul, J. Building and testing necessity theories in supply chain management. Journal of Supply Chain Management, 59(1), 48–65. <a class="doi" href="https://doi.org/10.1111/jscm.12287">doi</a></span></li>
+<li><span class="when">2023</span><span class="what"><b>Bokrantz, J.</b>, &amp; Skoogh, A. Adoption patterns and performance implications of Smart Maintenance. International Journal of Production Economics, 256, Article 108746. <a class="doi" href="https://doi.org/10.1016/j.ijpe.2022.108746">doi</a></span></li>
+<li><span class="when">2022</span><span class="what">Ito, A., Hagström, M., <b>Bokrantz, J.</b>, Skoogh, A., Nawcki, M., Gandhi, K., Bergsjö, D., &amp; Bärring, M. Improved root cause analysis supporting resilient production systems. Journal of Manufacturing Systems, 64, 468–478. <a class="doi" href="https://doi.org/10.1016/j.jmsy.2022.07.015">doi</a></span></li>
+<li><span class="when">2022</span><span class="what">Ito, A., Ylipää, T., Gullander, P., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Prioritisation of root cause analysis in production disturbance management. International Journal of Quality &amp; Reliability Management, 39(5), 1133–1150. <a class="doi" href="https://doi.org/10.1108/ijqrm-12-2020-0402">doi</a></span></li>
+<li><span class="when">2022</span><span class="what">Algabroun, H., <b>Bokrantz, J.</b>, Al-Najjar, B., &amp; Skoogh, A. Development of digitalised maintenance – a concept. Journal of Quality in Maintenance Engineering, 28(2), 367–390. <a class="doi" href="https://doi.org/10.1108/jqme-04-2019-0039">doi</a></span></li>
+<li><span class="when">2021</span><span class="what">Subramaniyan, M., Skoogh, A., <b>Bokrantz, J.</b>, Sheikh, M. A., Thürer, M., &amp; Chang, Q. Artificial intelligence for throughput bottleneck analysis – state-of-the-art and future directions. Journal of Manufacturing Systems, 60, 734–751. <a class="doi" href="https://doi.org/10.1016/j.jmsy.2021.07.021">doi</a></span></li>
+<li><span class="when">2021</span><span class="what">Ito, A., Ylipää, T., Gullander, P., <b>Bokrantz, J.</b>, Centerholt, V., &amp; Skoogh, A. Dealing with resistance to the use of Industry 4.0 technologies in production disturbance management. Journal of Manufacturing Technology Management, 32(9), 285–303. <a class="doi" href="https://doi.org/10.1108/jmtm-12-2020-0475">doi</a></span></li>
+<li><span class="when">2021</span><span class="what">Lundgren, C., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Factors influencing maintenance-related investments in industry: A multiple-case study. Journal of Quality in Maintenance Engineering, 27(1), 203–224. <a class="doi" href="https://doi.org/10.1108/jqme-08-2018-0066">doi</a></span></li>
+<li><span class="when">2021</span><span class="what">Lundgren, C., <b>Bokrantz, J.</b>, &amp; Skoogh, A. A strategy development process for Smart Maintenance implementation. Journal of Manufacturing Technology Management, 32(9), 142–166. <a class="doi" href="https://doi.org/10.1108/jmtm-06-2020-0222">doi</a></span></li>
+<li><span class="when">2020</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., Berlin, C., Wuest, T., &amp; Stahre, J. Smart Maintenance: A research agenda for industrial maintenance management. International Journal of Production Economics, 224, Article 107547. <a class="doi" href="https://doi.org/10.1016/j.ijpe.2019.107547">doi</a></span></li>
+<li><span class="when">2020</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., Berlin, C., Wuest, T., &amp; Stahre, J. Smart Maintenance: An empirically grounded conceptualization. International Journal of Production Economics, 223, Article 107534. <a class="doi" href="https://doi.org/10.1016/j.ijpe.2019.107534">doi</a></span></li>
+<li><span class="when">2020</span><span class="what">Lundgren, C., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Performance indicators for measuring the effects of Smart Maintenance. International Journal of Productivity and Performance Management, 70(6), 1291–1316. <a class="doi" href="https://doi.org/10.1108/ijppm-03-2019-0129">doi</a></span></li>
+<li><span class="when">2020</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., Berlin, C., &amp; Stahre, J. Smart Maintenance: Instrument development, content validation and an empirical pilot. International Journal of Operations &amp; Production Management, 40(4), 481–506. <a class="doi" href="https://doi.org/10.1108/ijopm-11-2019-0746">doi</a></span></li>
+<li><span class="when">2020</span><span class="what">Subramaniyan, M., Skoogh, A., Sheikh, M. A., <b>Bokrantz, J.</b>, Johansson, B., &amp; Roser, C. A generic hierarchical clustering approach for detecting bottlenecks in manufacturing. Journal of Manufacturing Systems, 55, 143–158. <a class="doi" href="https://doi.org/10.1016/j.jmsy.2020.02.011">doi</a></span></li>
+<li><span class="when">2020</span><span class="what">Subramaniyan, M., Skoogh, A., Sheikh, M. A., <b>Bokrantz, J.</b>, Johansson, B., &amp; Roser, C. A data-driven approach to diagnosing throughput bottlenecks from a maintenance perspective. Computers &amp; Industrial Engineering, 150, Article 106851. <a class="doi" href="https://doi.org/10.1016/j.cie.2020.106851">doi</a></span></li>
+<li><span class="when">2019</span><span class="what">Subramaniyan, M., Skoogh, A., Sheikh, M. A., <b>Bokrantz, J.</b>, &amp; Turanoglu Bekar, E. A prognostic algorithm to prescribe improvement measures on throughput bottlenecks. Journal of Manufacturing Systems, 53, 271–281. <a class="doi" href="https://doi.org/10.1016/j.jmsy.2019.07.004">doi</a></span></li>
+<li><span class="when">2018</span><span class="what">Subramaniyan, M., Skoogh, A., Salomonsson, H., Bangalore, P., &amp; <b>Bokrantz, J.</b> A data-driven algorithm to predict throughput bottlenecks in a production system based on active periods of the machines. Computers &amp; Industrial Engineering, 125, 533–544. <a class="doi" href="https://doi.org/10.1016/j.cie.2018.04.024">doi</a></span></li>
+<li><span class="when">2018</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., Lämkull, D., Hanna, A., &amp; Perera, T. Data quality problems in discrete event simulation of manufacturing operations. Simulation, 94(11), 1009–1025. <a class="doi" href="https://doi.org/10.1177/0037549717742954">doi</a></span></li>
+<li><span class="when">2017</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., Berlin, C., &amp; Stahre, J. Maintenance in digitalised manufacturing: Delphi-based scenarios for 2030. International Journal of Production Economics, 191, 154–169. <a class="doi" href="https://doi.org/10.1016/j.ijpe.2017.06.010">doi</a></span></li>
+<li><span class="when">2017</span><span class="what">Ylipää, T., Skoogh, A., <b>Bokrantz, J.</b>, &amp; Gopalakrishnan, M. Identification of maintenance improvement potential using OEE assessment. International Journal of Productivity and Performance Management, 66(1), 126–143. <a class="doi" href="https://doi.org/10.1108/ijppm-01-2016-0028">doi</a></span></li>
+<li><span class="when">2016</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., Ylipää, T., &amp; Stahre, J. Handling of production disturbances in the manufacturing industry. Journal of Manufacturing Technology Management, 27(8), 1054–1075. <a class="doi" href="https://doi.org/10.1108/jmtm-02-2016-0023">doi</a></span></li>
+            </ul>
+          </details>
+          <details>
+            <summary>Peer-reviewed conference papers <span class="count">21</span></summary>
+            <ul class="entries compact">
+<li><span class="when">2026</span><span class="what">Gonzalez Santacruz, E., Rajashekarappa, M., Romero, D., Allahkarami, Z., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Mapping criteria for designing machine learning–driven integrated quality-maintenance engineering frameworks. In Advances in Production Management Systems: Shaping the Future of Industry Through Sustainable, Data-Driven, and Human-Centric Production Systems (IFIP Advances in Information and Communication Technology, Vol. 808, pp. 432–446). Springer Nature Switzerland. <a class="doi" href="https://doi.org/10.1007/978-3-032-38594-9_29">doi</a></span></li>
+<li><span class="when">2026</span><span class="what">Turanoglu Bekar, E., Gremyr, I., Henricson Briggs, K., Skoogh, A., &amp; <b>Bokrantz, J.</b> Implementing the CDIO framework in data-driven engineering context: A course-level case study. In Proceedings of the International CDIO Conference (pp. 431–444).</span></li>
+<li><span class="when">2026</span><span class="what">Larsson, O., <b>Bokrantz, J.</b>, &amp; Engström, A. Conceptualizing maintenance knowledge and learning in digitalized production. IOP Conference Series: Materials Science and Engineering, 1342(1), Article 012072. <a class="doi" href="https://doi.org/10.1088/1757-899x/1342/1/012072">doi</a></span></li>
+<li><span class="when">2026</span><span class="what">Larsson, O., Skoogh, A., &amp; <b>Bokrantz, J.</b> Research avenues for maintenance operations in battery production. In Advances in Production Management Systems. Cyber-Physical-Human Production Systems: Human-AI Collaboration and Beyond (IFIP Advances in Information and Communication Technology, Vol. 765, pp. 413–427). Springer Nature Switzerland. <a class="doi" href="https://doi.org/10.1007/978-3-032-03534-9_28">doi</a></span></li>
+<li><span class="when">2026</span><span class="what">Larsson, O., Kin Márquez, C., &amp; <b>Bokrantz, J.</b> Addressing requirements for maintenance performance indicators during the ramp-up of battery production. In Advances in Production Management Systems. Cyber-Physical-Human Production Systems: Human-AI Collaboration and Beyond (IFIP Advances in Information and Communication Technology, Vol. 765, pp. 428–442). Springer Nature Switzerland. <a class="doi" href="https://doi.org/10.1007/978-3-032-03534-9_29">doi</a></span></li>
+<li><span class="when">2025</span><span class="what">Rajashekarappa, M., Turanoglu Bekar, E., Karlsson, A., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Bridging the gap by analyzing AI deployment challenges and solutions in manufacturing. In Proceedings of the International Conference on Computers and Industrial Engineering (CIE) (Vol. 2025-October, pp. 390–399).</span></li>
+<li><span class="when">2024</span><span class="what">Chen, S., Lopes, P. V., Marti, S., Rajashekarappa, M., Bandaru, S., Windmark, C., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Enhancing digital twins with deep reinforcement learning: A use case in maintenance prioritization. In Proceedings of the 2024 Winter Simulation Conference (WSC) (pp. 1611–1622). IEEE. <a class="doi" href="https://doi.org/10.1109/wsc63780.2024.10838867">doi</a></span></li>
+<li><span class="when">2024</span><span class="what">Leal, A., <b>Bokrantz, J.</b>, &amp; Skoogh, A. The role of maintenance in company-specific production systems. Procedia CIRP, 130, 584–590. <a class="doi" href="https://doi.org/10.1016/j.procir.2024.10.133">doi</a></span></li>
+<li><span class="when">2023</span><span class="what">Chen, S., González Sánchez, J. P., Turanoglu Bekar, E., <b>Bokrantz, J.</b>, Skoogh, A., &amp; Lopes, P. V. Understanding stakeholder requirements for digital twins in manufacturing maintenance. In Proceedings of the 2023 Winter Simulation Conference (WSC) (pp. 2008–2019). IEEE. <a class="doi" href="https://doi.org/10.1109/wsc60868.2023.10408657">doi</a></span></li>
+<li><span class="when">2023</span><span class="what">Lopes, P. V., Chen, S., González Sánchez, J. P., Turanoglu Bekar, E., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Data-driven Smart Maintenance decision analysis: A drone factory demonstrator combining digital twins and adapted AHP. In Proceedings of the 2023 Winter Simulation Conference (WSC) (pp. 1996–2007). IEEE. <a class="doi" href="https://doi.org/10.1109/wsc60868.2023.10408351">doi</a></span></li>
+<li><span class="when">2023</span><span class="what">Ito, A., Li, D., Hane Hagström, M., <b>Bokrantz, J.</b>, Skoogh, A., Bärring, M., &amp; Stahre, J. A collaborative digital platform for root cause analysis in a value chain. In Industrial Engineering and Applications (Advances in Transdisciplinary Engineering, Vol. 35, pp. 299–307). IOS Press. <a class="doi" href="https://doi.org/10.3233/atde230056">doi</a></span></li>
+<li><span class="when">2023</span><span class="what">Despeisse, M., Johansson, B., <b>Bokrantz, J.</b>, Braun, G., Chari, A., Chen, X., Fang, Q., González Chávez, C. A., Skoogh, A., Stahre, J., Theradapuzha Mathew, N., Turanoglu Bekar, E., Wang, H., &amp; Örtengren, R. Battery production systems: State of the art and future developments. In Advances in Production Management Systems. Production Management Systems for Responsible Manufacturing, Service, and Logistics Futures (IFIP Advances in Information and Communication Technology, Vol. 692, pp. 521–535). Springer Nature Switzerland. <a class="doi" href="https://doi.org/10.1007/978-3-031-43688-8_36">doi</a></span></li>
+<li><span class="when">2023</span><span class="what">Lundén, N., Turanoglu Bekar, E., Skoogh, A., &amp; <b>Bokrantz, J.</b> Domain knowledge in CRISP-DM: An application case in manufacturing. IFAC-PapersOnLine, 56(2), 7603–7608. <a class="doi" href="https://doi.org/10.1016/j.ifacol.2023.10.1156">doi</a></span></li>
+<li><span class="when">2022</span><span class="what">Lundgren, C., <b>Bokrantz, J.</b>, &amp; Skoogh, A. Hindering factors in Smart Maintenance implementation. In SPS2022 (Advances in Transdisciplinary Engineering, Vol. 21, pp. 629–637). IOS Press. <a class="doi" href="https://doi.org/10.3233/atde220181">doi</a></span></li>
+<li><span class="when">2021</span><span class="what"><b>Bokrantz, J.</b>, &amp; Skoogh, A. Perspectives on the future of maintenance engineering education. In Advances in Production Management Systems. Artificial Intelligence for Sustainable and Resilient Production Systems (IFIP Advances in Information and Communication Technology, Vol. 634, pp. 209–216). Springer International Publishing. <a class="doi" href="https://doi.org/10.1007/978-3-030-85914-5_22">doi</a></span></li>
+<li><span class="when">2018</span><span class="what">Lundgren, C., Skoogh, A., &amp; <b>Bokrantz, J.</b> Quantifying the effects of maintenance – a literature review of maintenance models. Procedia CIRP, 72, 1305–1310. <a class="doi" href="https://doi.org/10.1016/j.procir.2018.03.175">doi</a></span></li>
+<li><span class="when">2017</span><span class="what"><b>Bokrantz, J.</b>, Landahl, J., Levandowski, C. E., Skoogh, A., Johannesson, H. L., &amp; Isaksson, O. On the interplay between platform concept development and production maintenance. In Proceedings of the 21st International Conference on Engineering Design (ICED17) (Vol. 3, DS87-3, pp. 71–80). The Design Society.</span></li>
+<li><span class="when">2016</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., &amp; Ylipää, T. The use of engineering tools and methods in maintenance organisations: Mapping the current state in the manufacturing industry. Procedia CIRP, 57, 556–561. <a class="doi" href="https://doi.org/10.1016/j.procir.2016.11.096">doi</a></span></li>
+<li><span class="when">2016</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., Andersson, J., Ruda, J., &amp; Lamkull, D. A methodology for continuous quality assurance of production data. In Proceedings of the 2015 Winter Simulation Conference (WSC) (pp. 2088–2099). IEEE. <a class="doi" href="https://doi.org/10.1109/wsc.2015.7408323">doi</a></span></li>
+<li><span class="when">2015</span><span class="what">Gopalakrishnan, M., <b>Bokrantz, J.</b>, Ylipää, T., &amp; Skoogh, A. Planning of maintenance activities – a current state mapping in industry. Procedia CIRP, 30, 480–485. <a class="doi" href="https://doi.org/10.1016/j.procir.2015.02.093">doi</a></span></li>
+<li><span class="when">2014</span><span class="what"><b>Bokrantz, J.</b>, Skoogh, A., &amp; Ylipää, T. Lean principles and engineering tools in maintenance organizations: A survey study. In Proceedings of the Swedish Production Symposium 2014.</span></li>
+            </ul>
+          </details>
+          <details>
+            <summary>Other conference contributions <span class="count">4</span></summary>
+            <ul class="entries compact">
+<li><span class="when">2026</span><span class="what">Öhman, M., <b>Bokrantz, J.</b>, &amp; Holmström, J. When technology never quite arrives: The perpetual emergence of condition-based maintenance [Conference paper]. International Working Seminar on Production Economics.</span></li>
+<li><span class="when">2025</span><span class="what"><b>Bokrantz, J.</b>, Suurmond, R., &amp; Wynstra, F. Strategic autonomy in supply chains: Insights from procurement of battery production equipment [Conference paper]. EurOMA Conference 2025, Milan, Italy.</span></li>
+<li><span class="when">2024</span><span class="what"><b>Bokrantz, J.</b>, Shurrab, H., &amp; Skoogh, A. The interplay of demand, internal, and supply factors in shaping maintenance performance: Insights from the lithium-ion battery industry [Conference paper]. 31st EurOMA Conference, Barcelona, Spain.</span></li>
+<li><span class="when">2024</span><span class="what"><b>Bokrantz, J.</b>, &amp; Shurrab, H. Towards a multi-level understanding of supply chain complexity [Conference paper]. 31st EurOMA Conference, Barcelona, Spain.</span></li>
+            </ul>
+          </details>
+          <details>
+            <summary>Book chapter and theses <span class="count">3</span></summary>
+            <ul class="entries compact">
+<li><span class="when">2019</span><span class="what"><b>Bokrantz, J.</b> Smart Maintenance: Maintenance in digitalised manufacturing [Doctoral thesis, Chalmers University of Technology].</span></li>
+<li><span class="when">2018</span><span class="what">Ylipää, T., Skoogh, A., &amp; <b>Bokrantz, J.</b> Maintenance, maintainability, and inspectability. In Handbook of Safety Principles (pp. 397–413). Wiley. <a class="doi" href="https://doi.org/10.1002/9781119443070.ch18">doi</a></span></li>
+<li><span class="when">2017</span><span class="what"><b>Bokrantz, J.</b> On the transformation of maintenance organisations in digitalised manufacturing [Licentiate thesis, Chalmers University of Technology].</span></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="grants">
+      <div class="wrap">
+        <header class="sec-head"><span class="num">03</span><h2>Research grants</h2></header>
+        <div class="sec-body">
+          <p class="lede">Since 2013, I have led and contributed to research projects ranging from bilateral industry studies to national centres of excellence.</p>
+          <p>The projects address Smart Maintenance, data analytics and artificial intelligence in production, production disturbance handling, organizational design, engineering education, and maintenance of battery production. Approaches range from national surveys and benchmarking to implementation studies in companies, demonstrator testbeds, digital tools, and professional education. My roles include principal investigator, research lead, work-package leader, and researcher, with funding from Vinnova, the Swedish Energy Agency, Region Västra Götaland, and industry.</p>
+          <h3 class="label">Current and recent</h3>
+          <ul class="entries">
+            <li><span class="when">2027–2031</span><span class="what"><strong>Integrated Battery Manufacturing Systems (INBATT)</strong><span class="role">Research lead, maintenance</span><span class="meta">Swedish Energy Agency centre of excellence, hosted by Chalmers.</span></span></li>
+            <li><span class="when">2026–2029</span><span class="what"><strong>SM4NZ: Experience-based Training in Smart Maintenance for Net Zero Manufacturing</strong><span class="role">PI</span><span class="meta">Vinnova. With Göteborgs Tekniska College, Volvo Cars, Volvo Group, SKF, and Sustainability Circle. Work-integrated Smart Maintenance training at Battery Centre Gothenburg.</span></span></li>
+            <li><span class="when">2025–2028</span><span class="what"><strong>Centre for Battery Manufacturing, Products and Systems (MAXBATT)</strong><span class="role">Research lead, maintenance</span><span class="meta">Region Västra Götaland. Sustainable battery production, maintenance, circularity, and large-scale production.</span></span></li>
+            <li><span class="when">2025–2026</span><span class="what"><strong>ACTION: Agentic AI in Automotive Operations</strong><span class="role">PI</span><span class="meta">Vinnova. With Volvo Cars, on how agentic AI can enable circular and autonomous manufacturing and supply chain operations.</span></span></li>
+            <li><span class="when">2023–2026</span><span class="what"><strong>Maintenance of Battery Production at Industrial Scale (MATTER@SCALE)</strong><span class="role">PI</span><span class="meta">Vinnova. With KTH, AB Volvo, Volvo Cars, Scania, and Northvolt. Maintenance enablers for circularity in the Swedish battery industry.</span></span></li>
+            <li><span class="when">2022–2023</span><span class="what"><strong>Maintenance of Battery Production (MATTER)</strong><span class="role">PI</span><span class="meta">Vinnova. With KTH, AB Volvo, Volvo Cars, and Scania. Founded research on maintenance of battery production in Sweden.</span></span></li>
+          </ul>
+          <details>
+            <summary>Further projects and grants <span class="count">15</span></summary>
+            <ul class="entries compact">
+              <li><span class="when">2027</span><span class="what">Strategic research grant (SSRA), Chalmers Production Area of Advance. Personal grant.</span></li>
+              <li><span class="when">2026</span><span class="what">Developing International Relationships: collaboration with Hanken School of Economics, Chalmers Production Area of Advance. PI.</span></li>
+              <li><span class="when">2022–2023</span><span class="what">Pre-MAXBATT, Region Västra Götaland. Research lead for maintenance; educational developer.</span></li>
+              <li><span class="when">2021–2024</span><span class="what">Disturbance Data Fusion (DFusion), Vinnova. Research design and doctoral supervision.</span></li>
+              <li><span class="when">2020–2024</span><span class="what">Engineer 4.0 (Ingenjör4.0), Vinnova; 13 Swedish universities. Educational module developer.</span></li>
+              <li><span class="when">2020–2022</span><span class="what">Smart Maintenance in Energy Production (STEP2), Göteborg Energi. Lead operational researcher.</span></li>
+              <li><span class="when">2019–2020</span><span class="what">Life Cycle Centered Organizations (LCCO), Vinnova. Application writing, lead researcher.</span></li>
+              <li><span class="when">2019</span><span class="what">Necessary Condition Analysis in Smart Maintenance, Chalmers Production Area of Advance. Co-applicant, lead researcher.</span></li>
+              <li><span class="when">2019</span><span class="what">Göran Wallberg Memorial Fund scholarship, Chalmers Foundation. Personal scholarship.</span></li>
+              <li><span class="when">2018–2021</span><span class="what">Data-Driven Disturbance Handling (D3H), Vinnova. Application writing and doctoral supervision.</span></li>
+              <li><span class="when">2017–2021</span><span class="what">Sustainability, Smart Maintenance and Factory Design Testbed (SUMMIT), Vinnova. Researcher and educational developer.</span></li>
+              <li><span class="when">2017–2019</span><span class="what">Smart Maintenance Assessment (SMASh), Vinnova. Project design, consortium building, work-package leader, lead researcher.</span></li>
+              <li><span class="when">2016–2019</span><span class="what">Data Analytics in Maintenance Planning (DAIMP), Vinnova. Application writing and research support.</span></li>
+              <li><span class="when">2015</span><span class="what">Data Analytics in Maintenance Planning (DAMP-VMMS), AB Volvo. Work-package leader and researcher.</span></li>
+              <li><span class="when">2013–2016</span><span class="what">Streamlined Modeling and Decision Support for Fact-based Production Development (StreaMod), Vinnova. Researcher.</span></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="impact">
+      <div class="wrap">
+        <header class="sec-head"><span class="num">04</span><h2>Impact</h2></header>
+        <div class="sec-body">
+          <p class="lede">I co-founded Maintivity AB in 2020 to bring the research-based Smart Maintenance Assessment (SMASh) to industry. SMASh is now offered through the industrial network Sustainability Circle.</p>
+          <p>I also co-developed <a href="https://jandul.github.io/NCA" target="_blank" rel="noopener">AI-SCoRe</a> (2026) with Gijs van Biezen and Jan Dul. It is an AI-supported extension of the SCoRe checklist that evaluates empirical Necessary Condition Analysis studies against 42 published guidelines for good research practice.</p>
+
+          <details>
+            <summary>Invited talks at industrial conferences</summary>
+            <ul class="plain">
+              <li>Swedish Maintenance Fair, main stage: 2016, 2018, 2020, 2024, 2026</li>
+              <li>Sustainability Circle webinars, 2019–2026, and network meetings</li>
+              <li>From battery cell to vehicle and beyond, Chalmers Production Area of Advance, 2023</li>
+              <li>Underhållsstrategi, Svenskt Underhåll and Svenska Mässan, 2023</li>
+              <li>Underhållschef i Väst, 2020; SKF Digitalization Day, 2019</li>
+              <li>Norwegian Maintenance Society, Industry 4.0 conference, Oslo, 2018</li>
+              <li>Good Solutions Prod Summit, 2017, 2018; Svenskt Underhåll Underhållsdagarna, 2016, 2018</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Invited seminars at companies</summary>
+            <ul class="plain">
+              <li>Scania P&amp;L Research Council, Inspiration for Impact, 2026</li>
+              <li>Easy Laser, 2023</li>
+              <li>Capgemini, Insights and Data seminar, 2022</li>
+              <li>Volvo Group Trucks, Global Maintenance Management Network, 2021</li>
+              <li>BillerudKorsnäs, top management seminar, 2019</li>
+              <li>Volvo Cars, Smart Maintenance seminar, 2018</li>
+              <li>Stora Enso, Tetra Pak, and Triple Steelix, 2017</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Media</summary>
+            <ul class="plain">
+              <li>Nordiska projekt and Ny Teknik, 2024: MATTER@SCALE</li>
+              <li>Ny Teknik and Dagens industri, 2020: SMASh</li>
+              <li>Myndigheten för yrkeshögskolan, 2020: digitalization and Swedish industry</li>
+              <li>Dagens industri and Nordiska projekt, 2018: maintenance costs, SMASh, and DAIMP</li>
+              <li>Underhåll &amp; Driftsäkerhet, 2016: Delphi-based scenario study</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="teaching">
+      <div class="wrap">
+        <header class="sec-head"><span class="num">05</span><h2>Teaching and supervision</h2></header>
+        <div class="sec-body">
+          <div class="stat-row">
+            <div><strong>6</strong><span>doctoral students: main supervisor for 2, co-supervisor for 4</span></div>
+            <div><strong>4</strong><span>completed degrees: one PhD (2023), three licentiates (2025–2026)</span></div>
+            <div><strong>21</strong><span>MSc and BSc theses supervised or examined (52 students)</span></div>
+          </div>
+          <p>I teach at bachelor's, master's, and doctoral level, and in professional and open online education. My teaching builds on constructive alignment, project-based learning, and close ties to industry.</p>
+          <ul class="entries">
+            <li><span class="when">2021–</span><span class="what"><strong>Data-Driven Product Realization (TRA235)</strong><span class="meta">Master's. Co-developed the project-based course in 2021; examiner and main teacher since 2024. Student teams run data analytics projects with industry partners.</span></span></li>
+            <li><span class="when">2022–</span><span class="what"><strong>Necessary Condition Analysis</strong><span class="meta">Open online course on <a href="https://www.coursera.org/learn/necessary-condition-analysis" target="_blank" rel="noopener">Coursera</a>; 1,486 learners since launch.</span></span></li>
+            <li><span class="when">2021–</span><span class="what"><strong>Introduction to Smart Maintenance</strong><span class="meta">Professional education, Ingenjör4.0 / Ingenjör5.0 (Chalmers and KTH). Eight runs, 72 participants from industry.</span></span></li>
+            <li><span class="when">2016–2020</span><span class="what"><strong>Production and Product Service Systems (PPU231)</strong><span class="meta">Master's. Course design, administration, and lectures; about 50 students per year.</span></span></li>
+          </ul>
+          <details>
+            <summary>Further teaching and pedagogical training</summary>
+            <ul class="plain">
+              <li>Doctoral level: Research Methodology (FIMS001/FIMS005), 2026; national doctoral course Swedish Perspectives on Maintenance Research, 2025; Produktion2030 courses on qualitative data analysis (2024) and research methodology (2019, 2025)</li>
+              <li>Master's lectures: Data Science in Product Realization (IMS065), 2024–2026; Research Methodology in Production Projects (PPU215), 2018–2026</li>
+              <li>Professional education: Digitalized Production and Maintenance; Machine Learning in Manufacturing (Chalmers Professional Education, 2019)</li>
+              <li>Online module on maintenance of battery production, Pre-MAXBATT, 2025–</li>
+              <li>Diploma in Teaching and Learning in Higher Education, 15.5 ECTS, 2021; doctoral supervision course (CLS905), 2020; coaching in doctoral supervision, 2024</li>
+              <li>A 2022 MSc thesis I supervised received two Best Master Thesis awards (Bo Rydins stiftelse; Scandinavian Organization of Logistics Engineers)</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="service">
+      <div class="wrap">
+        <header class="sec-head"><span class="num">06</span><h2>Service and recognition</h2></header>
+        <div class="sec-body">
+          <div class="cols">
+            <div>
+              <h3 class="label">Roles</h3>
+              <ul class="plain">
+                <li>Editorial Advisory Board, <em>Journal of Quality in Maintenance Engineering</em>, since 2026</li>
+                <li>Co-leader, Special Interest Group on Product and Asset Lifecycle Management (PALM), IFIP WG 5.7, since 2026</li>
+                <li>Member, Necessary Condition Analysis Development Team and Coordinator Team; NCA Ambassador for Engineering; NCA Newsletter Manager since 2021</li>
+                <li>Reviewer: 112 verified reviews for 26 outlets, including <em>JOM</em>, <em>IJOPM</em>, <em>IJPE</em>, <em>IJPR</em>, <em>PPC</em>, and <em>JPSM</em></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="label">Awards</h3>
+              <ul class="plain">
+                <li>Best Paper Award, Industrial Managerial Implications, Swedish Production Symposium, 2022</li>
+                <li>Highly Commended, Emerald and EFMD Outstanding Doctoral Research Awards, 2020</li>
+                <li>Outstanding Reviewer, <em>International Journal of Production Economics</em>, 2018</li>
+              </ul>
+            </div>
+          </div>
+          <details>
+            <summary>Conference organization</summary>
+            <ul class="entries compact">
+              <li><span class="when">2027</span><span class="what">IFAC Joint Workshop AMEST &amp; IMS: From Predictive to Intelligent Decision-Making. International Program Committee.</span></li>
+              <li><span class="when">2026</span><span class="what">APMS: Human-centric Lifecycle Management of Products and Assets. Special session.</span></li>
+              <li><span class="when">2025</span><span class="what">APMS: Maintenance and Asset Lifecycle Management for Sustainable and Human-centered Production. Special session.</span></li>
+              <li><span class="when">2024</span><span class="what">IFAC Workshop on Advanced Maintenance Engineering, Services and Technology (AMEST). International Program Committee.</span></li>
+              <li><span class="when">2023</span><span class="what">IFAC World Congress: Human in the Loop of AI in Smart Maintenance and Manufacturing Systems. Special session.</span></li>
+              <li><span class="when">2022</span><span class="what">Necessary Condition Analysis Paper Development Workshop.</span></li>
+            </ul>
+          </details>
+          <details>
+            <summary>Academic tasks</summary>
+            <ul class="plain">
+              <li>Co-organizer, Design Science Research Day with Hanken School of Economics, Chalmers, 2026</li>
+              <li>Pre-seminar opponent, doctoral theses at Chalmers (2025) and Mälardalen University (2026)</li>
+              <li>Grading committee, licentiate thesis, Mälardalen University, 2023</li>
+              <li>Moderator, Chalmers Production Area of Advance annual initiative seminar, 2024</li>
+              <li>Leadership program for research leaders, Chalmers, 2025</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div><span class="label">Contact</span></div>
+      <div>
+        <address>
+          <a href="mailto:jon.bokrantz@chalmers.se">jon.bokrantz@chalmers.se</a><br>
+          <a href="tel:+46729820079">+46 72 982 00 79</a><br>
+          Department of Mechanical Engineering<br>
+          Chalmers University of Technology<br>
+          SE-412 96 Gothenburg, Sweden
+        </address>
+        <p class="small">© 2026 Jon Bokrantz</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Expand all collapsed lists when printing, then restore.
+    let closed = [];
+    addEventListener('beforeprint', () => { closed = [...document.querySelectorAll('details:not([open])')]; closed.forEach(d => d.open = true); });
+    addEventListener('afterprint', () => closed.forEach(d => d.open = false));
+  </script>
+</body>
+</html>
